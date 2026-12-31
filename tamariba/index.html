@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>不良のたまり場</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light;--wall:#d8d5cc;--ink:#23211e;--sub:#57534b;--line:#b3aea2}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--wall);color:var(--ink);font:500 16px/1.6 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif}
+main{max-width:860px;margin:0 auto;padding:22px max(16px,env(safe-area-inset-right)) 48px max(16px,env(safe-area-inset-left))}
+h1{margin:0;font:400 clamp(30px,9vw,54px)/1.15 "Dela Gothic One","Hiragino Sans",sans-serif}
+h2{margin:28px 0 10px;font-size:16px;font-weight:700}
+.purse{margin:14px 0 0;padding:12px 0;border-block:2px solid var(--ink)}
+.pts{text-align:center;font-weight:700}
+.pts b{font-size:30px;line-height:1.2;font-variant-numeric:tabular-nums;margin-left:8px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{position:relative;display:flex;flex-direction:column;justify-content:flex-end;aspect-ratio:1/1.08;padding:12px 14px;border-radius:10px;overflow:hidden;text-decoration:none;color:#fff;background:var(--c)}
+.card svg{position:absolute;inset:0 0 34%;width:100%;height:66%}
+.card strong{font-size:18px;line-height:1.3}
+.card span{font-size:13px;line-height:1.4}
+.card:active{transform:scale(.98)}
+.card:hover{filter:brightness(1.08)}
+:focus-visible{outline:4px solid #1859c9;outline-offset:3px}
+.slot{--c:#262a35}.hana{--c:#a92a22}.teho{--c:#4a2d18}.bj{--c:#14573b}.igo{--c:#22365c}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:60px;padding:10px 2px;border-top:1px solid var(--line);color:inherit;text-decoration:none}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row small{display:block;font-size:13px;color:var(--sub)}
+.row em{flex:none;font-style:normal;font-size:13px;color:var(--sub)}
+a.row em{color:var(--ink);font-weight:700}
+footer{margin-top:28px;font-size:13px}footer a{color:var(--sub)}
+@media(min-width:680px){.grid{grid-template-columns:repeat(4,1fr)}}
+@media(prefers-reduced-motion:reduce){.card:active{transform:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>不良のたまり場</h1>
+<div class="purse">
+  <div class="pts" id="pts" hidden>ポイント<b id="ptsN"></b></div>
+  <div id="authBar"></div>
+</div>
+
+<h2>ポイントで遊ぶ</h2>
+<div class="grid">
+  <a class="card slot" href="../#game">
+    <svg viewBox="0 0 160 110" aria-hidden="true"><rect x="16" y="24" width="128" height="62" rx="6" fill="#f4f0e6"/><path d="M58.700 24v62M101.300 24v62" stroke="#262a35" stroke-width="3"/><g fill="none" stroke-width="9" stroke-linejoin="miter"><path d="M25 40h24L36 74" stroke="#d3262b"/><path d="M68 40h24L79 74" stroke="#168a45"/><path d="M111 40h24l-13 34" stroke="#2159c4"/></g></svg>
+    <strong>三色セブン</strong><span>スロット</span></a>
+  <a class="card hana" href="../hanafuda/">
+    <svg viewBox="0 0 160 110" aria-hidden="true"><g transform="rotate(-8 60 56)"><rect x="34" y="16" width="50" height="80" rx="4" fill="#f3ead6"/><path d="M34 74q25-26 50 0v18q0 4-4 4H38q-4 0-4-4z" fill="#23211e"/><circle cx="59" cy="40" r="15" fill="#c9372c"/></g><g transform="rotate(9 104 56)"><rect x="80" y="16" width="50" height="80" rx="4" fill="#f3ead6"/><path d="M105 90V48" stroke="#4d3524" stroke-width="4"/><g fill="#d9758b"><circle cx="105" cy="34" r="8"/><circle cx="95" cy="42" r="8"/><circle cx="115" cy="42" r="8"/><circle cx="99" cy="53" r="8"/><circle cx="111" cy="53" r="8"/></g><circle cx="105" cy="44" r="4" fill="#e8b93c"/></g></svg>
+    <strong>花札こいこい</strong><span>コンピューターと勝負</span></a>
+  <a class="card teho" href="../tehonbiki/">
+    <svg viewBox="0 0 160 110" aria-hidden="true"><rect x="10" y="30" width="140" height="56" fill="#f1ecdf"/><g fill="#23211e"><rect x="24" y="22" width="24" height="68" rx="3"/><rect x="53" y="22" width="24" height="68" rx="3"/><rect x="82" y="22" width="24" height="68" rx="3"/><rect x="111" y="22" width="24" height="68" rx="3"/></g><g fill="#f1ecdf" font-family="serif" font-size="20" font-weight="700" text-anchor="middle"><text x="36" y="63">一</text><text x="65" y="63">二</text><text x="94" y="63">三</text><text x="123" y="63">四</text></g></svg>
+    <strong>手本引き</strong><span>胴の引く札を読む</span></a>
+  <a class="card bj" href="../blackjack/">
+    <svg viewBox="0 0 160 110" aria-hidden="true"><g font-family="Georgia,serif" font-weight="700"><g transform="rotate(-9 62 56)"><rect x="36" y="16" width="54" height="80" rx="5" fill="#fff"/><text x="43" y="37" font-size="20" fill="#1d1d1d">A</text><path d="M63 46c-4 9-15 13-15 22 0 8 9 9 13 3l-3 11h10l-3-11c4 6 13 5 13-3 0-9-11-13-15-22z" fill="#1d1d1d"/></g><g transform="rotate(8 102 56)"><rect x="76" y="16" width="54" height="80" rx="5" fill="#fff"/><text x="83" y="37" font-size="20" fill="#c4252b">K</text><path d="M103 46l14 19-14 19-14-19z" fill="#c4252b"/></g></g></svg>
+    <strong>ブラックジャック</strong><span>打ち方の正解も見られる</span></a>
+</div>
+
+<h2>ポイントを使わない</h2>
+<div class="grid">
+  <a class="card igo" href="../igo/">
+    <svg viewBox="0 0 160 110" aria-hidden="true"><rect x="28" y="10" width="104" height="92" rx="3" fill="#e3b566"/><path d="M40 20v72M60 20v72M80 20v72M100 20v72M120 20v72M36 26h88M36 46h88M36 66h88M36 86h88" stroke="#5b4018" stroke-width="1.500"/><g fill="#1c1c1c"><circle cx="60" cy="46" r="9"/><circle cx="80" cy="66" r="9"/><circle cx="100" cy="66" r="9"/></g><g fill="#fff"><circle cx="80" cy="46" r="9"/><circle cx="100" cy="46" r="9"/><circle cx="60" cy="66" r="9"/></g></svg>
+    <strong>囲碁</strong><span>9・13・19路、2人でも</span></a>
+</div>
+
+<h2>三人麻雀</h2>
+<div>
+  <div class="row"><div>三麻<small>コンピューター戦・人同士の対戦</small></div><em>準備中</em></div>
+  <a class="row" href="https://x19650315.github.io/sanma-record-app/"><div>卓の記録<small>実際の卓の対局を記録する</small></div><em>開く</em></a>
+</div>
+
+<section id="own" hidden>
+<h2>自分用</h2>
+<div>
+  <a class="row" href="https://bid-desk-tt-20261231.tttt210197.chatgpt.site"><div>入札情報<small>あなたのアカウントのときだけ表示</small></div><em>開く</em></a>
+</div>
+</section>
+
+<footer><a href="../privacy.html">プライバシーポリシー</a></footer>
+</main>
+<script src="../tools/supabase.js"></script>
+<script src="../tools/tamariba.js"></script>
+<script>
+// show the shared balance only; this page never changes it
+(function () {
+  var pts = -1;
+  if (!window.TAMARIBA) return;
+  TAMARIBA.ready.then(function () { document.getElementById("own").hidden = !TAMARIBA.isOwner(); });
+  TAMARIBA.wallet.attach({ game: "lobby", get: function () { return pts; }, set: function (v) {
+    pts = v;
+    document.getElementById("ptsN").textContent = v.toLocaleString("ja-JP") + "P";
+    document.getElementById("pts").hidden = false;
+  } });
+})();
+</script>
+</body>
+</html>
