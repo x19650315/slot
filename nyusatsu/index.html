@@ -12,6 +12,7 @@
 @media(max-width:340px){.filters{grid-template-columns:1fr}.tiles{grid-template-columns:1fr}.mini-date{min-width:58px}}
 .return-bar{position:sticky;top:0;z-index:5;display:flex;gap:8px;padding:8px 0;background:#f2f5f7ee;backdrop-filter:blur(10px);margin-bottom:8px}.return-bar .quiet{min-height:48px;font-size:1rem;padding:9px 20px}.return-bar #back{background:var(--navy);color:white;border-color:var(--navy)}.price-button{display:inline-flex;margin:10px 8px 0 0;min-height:44px;align-items:center}.price-example{padding:12px;border:1px solid var(--border);border-radius:10px;margin:8px 0;background:#f8fbfc;overflow-wrap:anywhere}.price-example h4{margin:8px 0 4px;font-size:1rem}.ref-price{display:block;font-weight:800;color:var(--teal);font-size:1.15rem}.price-example .card-link{background:white;border:1px solid #b7ccc9;color:var(--teal);font-size:.9rem}.price-caption{margin:17px 0 4px;font-size:1rem}
 @media(max-width:640px){.return-bar{padding-top:calc(8px + env(safe-area-inset-top))}.return-bar .quiet{flex:1}.price-button{width:100%;justify-content:center;margin-right:0}}
+.news{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;width:100%;text-align:left;margin:0 0 14px;padding:16px 18px;min-height:76px;border:0;border-radius:14px;background:#a83a26;color:#fff}.news b{font-size:1.15rem}.news span{font-size:1.5rem;font-weight:800;font-variant-numeric:tabular-nums}.news small{grid-column:1/-1;font-size:.88rem;line-height:1.45;overflow-wrap:anywhere}.news.none{background:#fff;color:var(--muted);border:1px solid var(--border)}.news.none span{font-size:1.05rem}
 .account{max-width:1120px;margin:auto;padding:4px 14px 0;color:var(--muted)}.owner{margin:0 0 16px}.owner summary{min-height:48px;padding:12px 16px;font-weight:700;cursor:pointer}.owner>div{padding:0 16px 16px}.person{display:flex;align-items:center;gap:12px;justify-content:space-between;border-top:1px solid var(--border);padding:10px 0;min-height:60px}.person small{display:block;color:var(--muted);overflow-wrap:anywhere}.person .quiet[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal)}.owner h3{font-size:1rem;margin:18px 0 4px}.owner input[type=file]{display:block;max-width:100%;margin:10px 0}.say{min-height:1.5em;margin:8px 0 0;font-weight:700}
 </style>
 </head>
@@ -83,6 +84,7 @@ function urlLink(url,label="原資料を開く"){try{const u=new URL(text(url));
 function next(value,label="次にすること"){if(blank(value))return null;return add(el("div","next"),el("b","",label),el("span","",value))}
 function price(label,v){return typeof v==="number"&&Number.isFinite(v)?key(label,cash(v),"yen"):null}
 const configs={
+ fresh:{label:"新着",title:"新着案件",kicker:"この7日間に増えたもの",desc:"データが新しくなったときに、初めて出てきた案件です。新しい順に並びます。締切が過ぎたものは外れます。",filters:[["from","種類"],["category","分類"]],sort:"default"},
  grants:{label:"助成金・補助金",title:"助成金・補助金",kicker:"資金支援の公募・制度",desc:"国・自治体の公募、随時受付、募集予定、受付未確認、情報元を区別します。対象者・支給額は公募の要約で、自社の適格性は未確認。原則、発注・契約・雇用等の実施前に各制度の要件を確認してください。",filters:[["kind","受付状況"],["region","対象地域"],["category","目的"]],sort:"due"},
  archive:{label:"終了案件",title:"終了・期限経過",kicker:"記録保存",desc:"受付・提出期限が過ぎた案件や終了が確認された商品をここに残します。日付だけ判明している場合は日本時間の翌日0時から除外。開札日・公示予定・期限不明の案件は自動終了にしません。締切延長や残存状況は元資料を確認してください。",filters:[["kind","元の画面"],["category","分類"]],sort:"default"},
  interesting:{label:"面白案件",title:"面白案件",kicker:"統括の注目候補",desc:"珍品・少額・大量一括・仕入れの可能性を選定。安い掲載価格は割安の保証ではありません。選定理由、確認事項、元情報を表示します。",filters:[["kind","注目理由"],["direction","取引方向"],["category","分類"]],sort:"default"},
@@ -96,7 +98,7 @@ const configs={
  schedule:{label:"日程",title:"公売・入札日程",kicker:"予定を確認",desc:"原本記載の日程です。個別の応募締切とは異なる場合があります。日程終了後は終了案件に移ります。",filters:[["org","主催"]],sort:"start"}
 };
 let db,ann,supp,view="home",limit=25,filters={},sort="default";const backStack=[];
-const navOrder=["home","interesting","mercari","purchase","work","grants","prices","hints","history","sources","schedule","archive"];
+const navOrder=["home","fresh","interesting","mercari","purchase","work","grants","prices","hints","history","sources","schedule","archive"];
 function navRender(){const nav=$("nav");nav.replaceChildren();for(const k of navOrder){const b=el("button","nav-btn",k==="home"?"ホーム":configs[k].label);b.type="button";b.dataset.view=k;b.setAttribute("aria-current",view===k?"page":"false");b.addEventListener("click",()=>openView(k));nav.append(b)}}
 function tile(k,caption,style){const b=el("button","tile "+style);b.type="button";add(b,el("div","tile-top",configs[k].label),add(el("div","tile-num",rowsFor(k).length),el("small","",k==="prices"?"品目":"件")),el("div","tile-desc",caption));b.addEventListener("click",()=>openView(k));return b}
 function mini(k,item,dt,meta){const b=el("button","mini");b.type="button";add(b,el("div","mini-date",dt?dt.replace(/^2027-/,"").replaceAll("-","/"):"未確認"),add(el("div","mini-title",item.title),el("span","mini-meta",meta)));b.addEventListener("click",()=>openView(k,item.title));return b}
@@ -104,6 +106,9 @@ function sectionHeader(title,k,buttonLabel){const b=el("button","quiet",buttonLa
 function home(){
  const root=$("dashboard");root.replaceChildren();
  add(root,add(el("div","dashboard-title"),el("p","eyebrow","自社の取引機会を管理"),el("h2","","案件を探す"),el("p","subtext","購入・受注候補、締切、過去価格を一か所で確認。"),el("span","snapshot-pill","台帳更新 "+db.snapshot),el("p","subtext","追加案件・メルカリ確認："+supp.checked+"／期限判定：日本時間")));
+ const news=rowsFor("fresh"),nb=el("button","news"+(news.length?"":" none"));nb.type="button";
+ add(nb,el("b","","新着案件"),el("span","",news.length?news.length+"件":"なし"),el("small","",news.length?"最新は"+freshDay(news[0].freshAt)+"：「"+news[0].title+"」":"この7日間に増えた案件はありません"));
+ nb.addEventListener("click",()=>openView("fresh"));root.append(nb);
  const tiles=el("div","tiles");
  add(tiles,tile("interesting","珍品・割安の可能性","amber"),tile("mercari","在庫表示"+rowsFor("mercari").filter(r=>r.stockVerified).length+"件／未確認"+rowsFor("mercari").filter(r=>r.kind==="商品・在庫未確認").length+"件＋店舗等","teal"),tile("prices","品目ごとの売買参考","blue"),tile("purchase","仕入れ・購入","teal"),tile("work","販売・仕事の受注","teal"),tile("grants","公募・制度"+rowsFor("grants").filter(r=>r.kind!=="情報元").length+"件／情報元"+rowsFor("grants").filter(r=>r.kind==="情報元").length+"件","teal"),tile("hints","確認してから案件化","amber"),tile("history","落札・契約額の参照","blue"),tile("sources","収集元の絞り込み","blue"),tile("schedule","公売・入札日程","amber"),tile("archive","期限経過と終了の記録","blue"));root.append(tiles);
  root.append(sectionHeader("早めに確認する期限","hints","確認候補を見る"));
@@ -142,7 +147,7 @@ function filtered(){
  return rows
 }
 function common(r,badges,subtitle){const c=el("article","card");const meta=el("div","badge-row");add(meta,...badges);if(meta.childNodes.length)c.append(meta);add(c,el("h3","",r.title),blank(subtitle)?null:el("p","org",subtitle));return c}
-function finish(c,r,label="原資料を開く"){if(["purchase","work","hints"].includes(view)){const g=groupFor(r);if(g){const b=el("button","quiet price-button","参考価格を見る");b.type="button";b.addEventListener("click",()=>openView("prices",g));c.append(b)}}if(r.pdf){const pdf=urlLink(r.pdf,"公告・物件調書PDF");if(pdf)c.append(pdf)}const link=urlLink(r.url,label);if(link)c.append(link);else if(!blank(r.url))c.append(el("p","card-text",r.url));if(r.id)c.append(el("p","ref",r.id));return c}
+function finish(c,r,label="原資料を開く"){if(["purchase","work","hints"].includes(view==="fresh"?r.source:view)){const g=groupFor(r);if(g){const b=el("button","quiet price-button","参考価格を見る");b.type="button";b.addEventListener("click",()=>openView("prices",g));c.append(b)}}if(r.pdf){const pdf=urlLink(r.pdf,"公告・物件調書PDF");if(pdf)c.append(pdf)}const link=urlLink(r.url,label);if(link)c.append(link);else if(!blank(r.url))c.append(el("p","card-text",r.url));if(r.id)c.append(el("p","ref",r.id));return c}
 function cardPurchase(r){const c=common(r,[badge(r.category),badge(r.status),badge(r.eligibility,"amber")],r.org);add(c,key("次の既知締切",date(r.due)+(r.dueTime?" "+r.dueTime+" JST":""),r.due?"attn":""),r.dueType?el("p","card-text",r.dueType):null,key(r.priceKind||"最低価格",cash(r.minPrice)),r.conditions?el("p","card-text",r.conditions):null,next(r.next),detail([["入札・開札",r.event],["取得日",r.retrieved],["想定再販額",blank(r.revenue)?"":cash(r.revenue)],["想定総費用",blank(r.expense)?"":cash(r.expense)],["粗利見込",blank(r.margin)?"":cash(r.margin)]]));return finish(c,r,"公告を開く")}
 function cardWork(r){const c=common(r,[badge(r.category),badge(r.status),badge(r.eligibility,"amber")],r.org);add(c,key("申込期限",date(r.due)+(r.dueTime?" "+r.dueTime+" JST":""),r.due?"attn":""),key("開札日",date(r.event)),key("等級",date(r.grade)),r.period?el("p","card-text","契約期間："+r.period):null,next(r.next),detail([["注意",r.conditions],["想定受注額",blank(r.revenue)?"":cash(r.revenue)],["想定総費用",blank(r.expense)?"":cash(r.expense)],["粗利見込",blank(r.margin)?"":cash(r.margin)]]));return finish(c,r,"公告を開く")}
 function cardHint(r){const c=common(r,[badge(r.category),badge(r.status,r.status.includes("公式確認済")?"teal":"amber")],r.region+" / "+r.direction);add(c,key("原本記載の次の日付",date(r.due)+(r.dueTime?" "+r.dueTime+" JST":""),r.due?"attn":""),el("p","card-text",r.dueType),next(r.next,"案件化する前の確認"),detail([["原本の備考",r.note],["確認証拠",r.evidence]]));return finish(c,r)}
@@ -150,9 +155,15 @@ function cardHistory(r){const c=common(r,[badge(r.direction),badge(r.category),b
  if(r.qty)c.append(el("p","card-text","数量："+r.qty));if(r.note)c.append(el("p","card-text",r.note));add(c,detail([["結果対象月",r.month],["原資料ページ",r.page],["資料番号",r.number],["取得日",r.retrieved]]));return finish(c,r)}
 function cardSource(r){const c=common(r,[badge(r.category),badge(r.action,r.action.includes("継続")?"teal":""),badge(r.priority,r.priority.startsWith("A")?"amber":"")],[r.region,r.direction,r.org].filter(Boolean).join(" / "));add(c,key("原本の確認",r.check),key("統括確認",r.verification),r.note?el("p","card-text",r.note):null,next(r.next),detail([["必要な資格・条件",r.conditions],["PC確認依頼",r.pc],["PC確認結果",r.pcResult],["原本確認日",r.checked],["ページ分類（仮）",r.kind],["種類（原文）",r.type]]));return finish(c,r,"情報元を開く")}
 function cardSchedule(r){const c=common(r,[badge("日程")],r.org);add(c,key("開始",date(r.start),"attn"),key("終了",date(r.end)),el("p","card-text",r.event));return finish(c,r)}
+// 新着：初めて出た日時はデータベースが記録している（tools/bid_new.sql）
+const freshSources=["purchase","work","hints","mercari","grants"],freshDays=7;let freshAt=new Map();
+const freshKey=(k,r)=>k+"\n"+text(r.title).trim().slice(0,500)+"\n"+text(r.url).slice(0,1000);
+const freshTime=(k,r,now=Date.now())=>{const at=freshAt.get(freshKey(k,r));return at&&now-at<freshDays*86400000?at:0};
+const freshDay=at=>new Date(at).toLocaleDateString("ja-JP",{timeZone:"Asia/Tokyo",month:"numeric",day:"numeric"});
 const archiveSources=["purchase","work","hints","schedule","mercari","grants"];
 function rowsFor(k,now=Date.now()){
  if(k==="archive")return archiveSources.flatMap(source=>db[source].filter(r=>bidIsClosed(r,source,now)).map(r=>({...r,source,kind:configs[source].label,closedInfo:bidDeadline(r,source)}))).sort((a,b)=>b.closedInfo.at-a.closedInfo.at);
+ if(k==="fresh")return freshSources.flatMap(source=>db[source].filter(r=>freshTime(source,r,now)&&!bidIsClosed(r,source,now)).map(r=>({...r,source,from:configs[source].label,freshAt:freshTime(source,r,now)}))).sort((a,b)=>b.freshAt-a.freshAt||(text(a.due)||"9999").localeCompare(text(b.due)||"9999"));
  return (db[k]||[]).filter(r=>!bidIsClosed(r,k,now));
 }
 let lastArchiveKeys="";
@@ -222,15 +233,19 @@ function cardGrant(r){
 const cards={grants:cardGrant,archive:cardArchive,interesting:cardInteresting,prices:cardPrices,mercari:cardMercari,purchase:cardPurchase,work:cardWork,hints:cardHint,history:cardHistory,sources:cardSource,schedule:cardSchedule};
 function render(){
  const rows=filtered(),root=$("cards");root.replaceChildren();$("result-count").replaceChildren(el("strong","",rows.length+"件"),document.createTextNode(" ／ 全 "+rowsFor(view).length+"件"));
- if(!rows.length)root.append(el("div","empty","条件に合う情報がありません。検索語や絞り込み条件を変更してください。"));
- for(const r of rows.slice(0,limit))root.append(cards[view](r));
+ if(!rows.length)root.append(el("div","empty",view==="fresh"&&!rowsFor("fresh").length?"この7日間の新着はまだありません。データが更新されて新しい案件が増えると、ここに出ます。":"条件に合う情報がありません。検索語や絞り込み条件を変更してください。"));
+ for(const r of rows.slice(0,limit)){
+  const source=view==="fresh"?r.source:view,c=cards[source](r),at=freshSources.includes(source)?freshTime(source,r):0;
+  if(at){let row=c.querySelector(".badge-row");if(!row){row=el("div","badge-row");c.prepend(row)}if(view==="fresh")row.prepend(badge(r.from,"teal"));row.prepend(badge("新着 "+freshDay(at),"red"))}
+  root.append(c)}
  $("more").hidden=limit>=rows.length;$("more").textContent=`さらに表示（残り ${Math.max(0,rows.length-limit)}件）`;
 }
 
 let wired=false;
 function show(got){
  db=got.data;ann={checked:db.meta?.market_checked||""};supp={checked:db.meta?.supplement_checked||""};
- for(const k of Object.keys(configs))if(k!=="archive"&&!Array.isArray(db[k]))db[k]=[];
+ freshAt=new Map((got.fresh||[]).map(f=>[f.k+"\n"+f.t+"\n"+f.u,Date.parse(f.at)]));
+ for(const k of Object.keys(configs))if(k!=="archive"&&k!=="fresh"&&!Array.isArray(db[k]))db[k]=[];
  $("loading").hidden=true;
  $("snapshot").textContent="データ更新："+text(db.snapshot)+"（ページへの取り込み "+new Date(got.at).toLocaleString("ja-JP",{dateStyle:"short",timeStyle:"short"})+"）";
  const own=TAMARIBA.isOwner();$("sheet-link").hidden=!own||!/^https:\/\/docs\.google\.com\//.test(db.sheet||"");if(!$("sheet-link").hidden)$("sheet-link").href=db.sheet;
@@ -258,7 +273,7 @@ async function people(){
 function ownerTools(){
  $("owner").hidden=false;$("owner").addEventListener("toggle",()=>{if($("owner").open)people()});let ready=null;
  $("file").addEventListener("change",async()=>{ready=null;$("put").hidden=true;const f=$("file").files[0];if(!f)return;
-  try{const d=JSON.parse(await f.text());const names=Object.keys(configs).filter(k=>k!=="archive");const missing=names.filter(k=>!Array.isArray(d[k]));
+  try{const d=JSON.parse(await f.text());const names=Object.keys(configs).filter(k=>k!=="archive"&&k!=="fresh");const missing=names.filter(k=>!Array.isArray(d[k]));
    if(missing.length){$("say").textContent="このファイルは使えません。足りない種類："+missing.map(k=>configs[k].label).join("、");return}
    ready=d;$("say").textContent=text(d.snapshot)+" 時点／"+names.map(k=>configs[k].label+" "+d[k].length).join("、");$("put").hidden=false}
   catch{$("say").textContent="JSONファイルとして読めませんでした。"}});
