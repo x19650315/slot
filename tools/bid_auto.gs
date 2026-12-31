@@ -6,7 +6,7 @@ var FILE_WORD = '社内限定全データ';
 var MAIL_TO = 'x19650315@gmail.com';
 var PAGE = 'https://x19650315.github.io/slot/nyusatsu/';
 var API = 'https://euraiowxipjwpcvjhacm.supabase.co/rest/v1/rpc/bid_put_key';
-var API_KEY = 'sb_publishable_Bpv-fhPQ6cj0hP-Cl1u2Nw_xmwvweS-'; // 公開用のキー（合言葉ではない）
+var CONFIG = 'https://x19650315.github.io/slot/tools/tamariba.js'; // 公開用の接続設定はここから読む（合言葉ではない）
 var KINDS = ['purchase', 'work', 'schedule', 'history', 'interesting', 'prices', 'mercari', 'grants', 'sources', 'hints'];
 
 function setup() {
@@ -41,7 +41,8 @@ function check_() {
 
   var r, code = 0;
   try {
-    r = UrlFetchApp.fetch(API, { method: 'post', contentType: 'application/json', headers: { apikey: API_KEY },
+    var open = /SB_KEY = "([^"]+)"/.exec(UrlFetchApp.fetch(CONFIG).getContentText())[1];
+    r = UrlFetchApp.fetch(API, { method: 'post', contentType: 'application/json', headers: { apikey: open },
       payload: JSON.stringify({ k: p.getProperty('KEY'), d: data }), muteHttpExceptions: true });
     code = r.getResponseCode();
   } catch (e) { code = 0; }
