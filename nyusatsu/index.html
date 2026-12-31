@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#123447"><meta name="robots" content="noindex,nofollow">
+<meta name="description" content="入札・公売・競売の自社用閲覧台帳">
+
+<meta name="tb-gate" content="社内の人だけが見られるページです。いつものGoogleアカウントで入ってください。">
+<title>入札情報｜自社管理</title><style>:root{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,system-ui,sans-serif;color:#162b39;background:#f2f5f7;line-height:1.55;font-size:16px;font-synthesis:none;--navy:#123447;--ink:#162b39;--muted:#536873;--teal:#006b63;--border:#dbe4e9;--amber:#8a5107;--surface:#fff}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}button,input,select{font:inherit}button{cursor:pointer}a{color:#00665e;text-underline-offset:3px}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #168cbe;outline-offset:3px}button:disabled{cursor:default}button,a,input,select{-webkit-tap-highlight-color:transparent}.top{background:var(--navy);color:white;padding-top:env(safe-area-inset-top);box-shadow:0 2px 7px #0d2c3b23}.brand{max-width:1120px;margin:auto;display:flex;align-items:center;gap:12px;padding:18px 18px 13px}.mark{width:45px;height:45px;display:grid;place-items:center;background:#1e5367;border-radius:11px;flex-shrink:0}.mark svg{width:30px;height:30px}.brand-sub{font-size:.79rem;color:#b8d3dc;margin:0;letter-spacing:.05em}.brand h1{font-size:1.6rem;margin:0;line-height:1.25}.private{font-size:.83rem;font-weight:600;background:#224b60;border:1px solid #4c6e7d;border-radius:99px;padding:5px 10px;margin-left:auto;white-space:nowrap}.top nav{display:flex;max-width:1120px;margin:auto;padding:0 12px;overflow-x:auto;scrollbar-width:none;gap:4px}.top nav::-webkit-scrollbar{display:none}.nav-btn{white-space:nowrap;border:0;border-bottom:3px solid transparent;min-height:48px;color:#d5e2e8;background:none;padding:10px 14px;font-size:.95rem;font-weight:600}.nav-btn[aria-current=page]{color:white;border-bottom-color:#70e0c1;background:#ffffff12}.nav-btn:hover{background:#ffffff12}main{max-width:1120px;margin:auto;padding:18px 14px 28px}.panel,.filter-panel,.card,.tile{border:1px solid var(--border);background:var(--surface);border-radius:14px;box-shadow:0 1px 3px #092e4510}.panel{padding:20px}.section-title{display:flex;align-items:center;gap:12px;margin:3px 0 17px}.section-title h2,.dashboard-title h2{margin:0;font-size:1.55rem;line-height:1.35}.eyebrow{font-size:.8rem;font-weight:700;color:var(--teal);letter-spacing:.05em;margin:0 0 5px}.subtext{color:var(--muted);font-size:.94rem;margin:8px 0 0}.dashboard-title{padding:8px 3px 18px}.snapshot-pill{display:inline-block;border:1px solid #c8d5df;border-radius:100px;padding:4px 10px;font-size:.8rem;color:var(--muted);background:#fff;margin-top:8px}.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:22px}.tile{text-align:left;color:var(--ink);padding:17px;min-height:110px;display:flex;flex-direction:column;justify-content:space-between}.tile:hover{border-color:var(--teal);background:#f7fffd}.tile-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:700;font-size:.98rem}.tile-num{font-size:1.95rem;font-weight:800;line-height:1.3;font-variant-numeric:tabular-nums;letter-spacing:-.03em}.tile-num small{font-size:.82rem;color:var(--muted);font-weight:500;margin-left:4px;letter-spacing:0}.tile-desc{font-size:.82rem;color:var(--muted)}.tile.teal{border-top:3px solid #1c7d72}.tile.amber{border-top:3px solid #d3993a}.tile.blue{border-top:3px solid #367fa4}.home-heading{display:flex;align-items:center;justify-content:space-between;margin:21px 0 12px;gap:10px}.home-heading h3{margin:0;font-size:1.13rem}.quiet{border:1px solid #d6e1e6;background:white;color:#146157;border-radius:9px;padding:8px 12px;font-size:.88rem;font-weight:700;min-height:42px;white-space:nowrap}.quiet:hover{background:#edf8f6}.home-list{display:flex;flex-direction:column;gap:6px}.mini{display:flex;width:100%;text-align:left;align-items:center;gap:12px;border:1px solid var(--border);background:white;padding:13px 12px;border-radius:10px;color:var(--ink);min-height:64px}.mini-date{min-width:76px;color:#9a5b0e;font-size:.92rem;font-weight:800;font-variant-numeric:tabular-nums}.mini-title{font-weight:700;overflow-wrap:anywhere;line-height:1.35}.mini-meta{font-size:.8rem;color:var(--muted);font-weight:500;display:block;margin-top:3px}.note-box{padding:14px 16px;border-radius:12px;background:#e8f1f4;color:#24485b;font-size:.94rem;margin:16px 0;border:1px solid #d2e2e8}.filter-panel{padding:14px;margin-bottom:15px}.search-label{font-size:.85rem;color:var(--muted);font-weight:700;display:block;margin-bottom:6px}.search-row{display:flex;gap:8px}input[type=search]{min-width:0;width:100%;padding:11px 12px;border:1px solid #c7d4dc;border-radius:9px;background:#fff;color:var(--ink);height:46px;appearance:none}.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:13px}.filter-item{display:flex;flex-direction:column;gap:4px;min-width:0}.filter-item label{font-size:.8rem;font-weight:700;color:var(--muted)}select{width:100%;min-height:44px;padding:8px 29px 8px 10px;border:1px solid #c7d4dc;border-radius:8px;background:#fff;color:var(--ink);appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='10' viewBox='0 0 14 10'%3E%3Cpath d='M2 2l5 5 5-5' fill='none' stroke='%23536873' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center}.result-bar{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:12px;color:var(--muted);font-size:.86rem}.result-bar strong{color:var(--ink);font-size:1.03rem}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}.card{padding:15px;min-width:0;scroll-margin-top:10px}.card:target{border-color:#078675;border-width:2px}.card:first-child{margin-top:0}.badge-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:9px}.badge{border-radius:6px;padding:3px 8px;background:#e9eff3;color:#385568;font-size:.78rem;font-weight:700;line-height:1.45;max-width:100%;overflow-wrap:anywhere}.badge.teal{background:#dff3ec;color:#00665a}.badge.amber{background:#fff1d5;color:#80510f}.badge.red{background:#ffe6e0;color:#8e3528}.card h3{font-size:1.08rem;line-height:1.45;margin:0 0 6px;overflow-wrap:anywhere}.org{font-size:.91rem;color:var(--muted);margin:0 0 10px;overflow-wrap:anywhere}.key-line{display:flex;flex-wrap:wrap;gap:6px 13px;align-items:baseline;margin:8px 0;color:var(--muted);font-size:.88rem}.key-line strong{font-size:1rem;color:var(--ink);font-variant-numeric:tabular-nums}.key-line strong.attn{color:var(--amber)}.key-line .yen{font-size:1.2rem;color:var(--teal);letter-spacing:-.02em}.card-text{margin:8px 0 0;font-size:.94rem;white-space:pre-line;overflow-wrap:anywhere}.next{background:#edf5f5;border-radius:8px;padding:9px 11px;margin-top:10px;font-size:.9rem;color:#1e4a4a;overflow-wrap:anywhere}.next b{display:block;font-size:.78rem;color:#32645e;margin-bottom:3px}.details{border-top:1px solid #e6edf0;margin:12px 0 0;padding-top:4px}.details summary{font-size:.92rem;font-weight:700;padding:10px 2px;cursor:pointer;color:var(--teal);min-height:44px}.detail-grid{display:grid;grid-template-columns:minmax(80px,105px) minmax(0,1fr);gap:7px 9px;font-size:.88rem;margin:3px 0 11px}.detail-grid dt{color:var(--muted);font-weight:600}.detail-grid dd{margin:0;overflow-wrap:anywhere;white-space:pre-line}.card-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 14px;background:#0a6e63;color:white;text-decoration:none;font-size:.91rem;font-weight:700;border-radius:8px;margin-top:10px}.card-link:hover{background:#08554d}.ref{font-size:.76rem;color:var(--muted);margin:8px 0 0}.load-more{width:100%;background:white;color:var(--teal);border:1px solid #b7ccc9;border-radius:10px;font-weight:700;margin:15px 0;padding:12px;min-height:48px}.empty{padding:35px 18px;text-align:center;border:1px dashed #bdcdd5;border-radius:12px;background:#fff;color:var(--muted);grid-column:1/-1}footer{padding:20px 4px;color:var(--muted);font-size:.82rem;display:flex;flex-direction:column;gap:6px;overflow-wrap:anywhere}footer a{font-weight:700} [hidden]{display:none!important}
+@media(max-width:640px){.brand{padding:14px 14px 12px}.brand h1{font-size:1.45rem}.mark{width:42px;height:42px}.top nav{padding:0 8px}.nav-btn{padding:10px 12px;font-size:.92rem}.private{font-size:.77rem}main{padding:14px 11px 22px}.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.tile{min-height:108px;padding:13px}.tile-num{font-size:1.8rem}.tile-top{font-size:.93rem}.tile-desc{font-size:.78rem}.cards{grid-template-columns:minmax(0,1fr)}.card{padding:14px}.filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.section-title h2,.dashboard-title h2{font-size:1.4rem}.search-row .quiet{padding:8px 10px}.mini{gap:8px}.mini-date{font-size:.86rem;min-width:62px}.result-bar .quiet{font-size:.8rem;padding:5px 8px}.filter-panel{padding:12px}.card-link{width:100%}}
+@media(max-width:340px){.filters{grid-template-columns:1fr}.tiles{grid-template-columns:1fr}.mini-date{min-width:58px}}
+.return-bar{position:sticky;top:0;z-index:5;display:flex;gap:8px;padding:8px 0;background:#f2f5f7ee;backdrop-filter:blur(10px);margin-bottom:8px}.return-bar .quiet{min-height:48px;font-size:1rem;padding:9px 20px}.return-bar #back{background:var(--navy);color:white;border-color:var(--navy)}.price-button{display:inline-flex;margin:10px 8px 0 0;min-height:44px;align-items:center}.price-example{padding:12px;border:1px solid var(--border);border-radius:10px;margin:8px 0;background:#f8fbfc;overflow-wrap:anywhere}.price-example h4{margin:8px 0 4px;font-size:1rem}.ref-price{display:block;font-weight:800;color:var(--teal);font-size:1.15rem}.price-example .card-link{background:white;border:1px solid #b7ccc9;color:var(--teal);font-size:.9rem}.price-caption{margin:17px 0 4px;font-size:1rem}
+@media(max-width:640px){.return-bar{padding-top:calc(8px + env(safe-area-inset-top))}.return-bar .quiet{flex:1}.price-button{width:100%;justify-content:center;margin-right:0}}
+.account{max-width:1120px;margin:auto;padding:4px 14px 0;color:var(--muted)}.owner{margin:0 0 16px}.owner summary{min-height:48px;padding:12px 16px;font-weight:700;cursor:pointer}.owner>div{padding:0 16px 16px}.person{display:flex;align-items:center;gap:12px;justify-content:space-between;border-top:1px solid var(--border);padding:10px 0;min-height:60px}.person small{display:block;color:var(--muted);overflow-wrap:anywhere}.person .quiet[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal)}.owner h3{font-size:1rem;margin:18px 0 4px}.owner input[type=file]{display:block;max-width:100%;margin:10px 0}.say{min-height:1.5em;margin:8px 0 0;font-weight:700}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="brand"><div class="mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><rect x="7" y="5" width="18" height="23" rx="3" stroke="currentColor" stroke-width="2.2"/><path d="M12 5h8v4h-8zM11 14h10M11 19h10M11 24h6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></div><div><p class="brand-sub">不良のたまり場</p><h1>入札情報</h1></div><span class="private">社内限定</span></div>
+ <nav id="nav" aria-label="主な画面"></nav>
+</header>
+<div class="account"><div id="authBar"></div></div>
+<main id="main" tabindex="-1">
+ <details id="owner" class="panel owner" style="padding:0" hidden><summary>橘さん用：見せる人・データの入れ替え</summary><div>
+  <h3>見せる人</h3><p class="subtext">一度ログインした人がここに並びます。「見せる」にした人だけが、このページの中身を見られます。</p><div id="people"></div>
+  <h3>データの入れ替え</h3><p class="subtext">Driveにある「社内限定全データ」のJSONファイルを選んでください。</p>
+  <input type="file" id="file" accept=".json,application/json" aria-label="JSONファイル"><button type="button" id="put" class="quiet" hidden>この内容に入れ替える</button>
+  <p id="say" class="say" role="status"></p></div></details>
+ <div id="return-bar" class="return-bar" hidden><button type="button" id="back" class="quiet">戻る</button><button type="button" id="go-home" class="quiet">ホーム</button></div>
+ <div id="loading" class="panel" role="status">台帳データを読み込んでいます…</div>
+ <section id="dashboard" hidden></section>
+ <section id="listing" hidden>
+  <div class="section-title"><div><p class="eyebrow" id="section-kicker"></p><h2 id="section-title"></h2><p id="section-desc" class="subtext"></p></div></div>
+  <div class="filter-panel">
+   <label class="search-label" for="search">キーワード検索</label>
+   <div class="search-row"><input id="search" type="search" placeholder="品名・発注者・地域など" autocomplete="off"><button type="button" id="clear" class="quiet">クリア</button></div>
+   <div id="filters" class="filters"></div>
+   <div class="result-bar"><span id="result-count" role="status" aria-live="polite"></span><button type="button" id="reset" class="quiet">絞り込み解除</button></div>
+  </div>
+  <div id="cards" class="cards"></div><button type="button" id="more" class="load-more" hidden>さらに表示</button>
+ </section>
+ <footer><span id="snapshot"></span><span>台帳の保存時点のデータです。募集状況・価格・資格は原資料で再確認してください。</span><a id="sheet-link" target="_blank" rel="noopener noreferrer">自社管理台帳を開く</a></footer>
+</main>
+<script src="../tools/supabase.js"></script>
+<script src="../tools/tamariba.js"></script>
+<script>"use strict";
+/** A date alone remains visible through the end of that date in Japan. */
+function bidDeadline(r,source){
+ const validDate=d=>typeof d==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d+"T00:00:00+09:00"));
+ if(source==="interesting")source=r.source;
+ if(["purchase","work","hints","schedule","mercari","grants"].includes(source)&&["終了","募集終了","受付終了","売却済","売切れ","売り切れ","出品終了","販売終了"].includes(r.status))return {at:-Infinity,label:r.status,reason:"終了確認済"};
+ if(source==="schedule"&&validDate(r.end))return {at:Date.parse(r.end+"T00:00:00+09:00")+86400000,label:r.end,reason:"日程終了"};
+ if(!["purchase","work","hints","grants"].includes(source)||!validDate(r.due))return null;
+ const kind=r.dueType||"";
+ if(source==="grants"&&r.dueAt&&Number.isFinite(Date.parse(r.dueAt)))return {at:Date.parse(r.dueAt),label:r.due+(r.dueTime?" "+r.dueTime+" JST":""),reason:"申請期限経過"};
+ // "次回開始", "開札", "案内期間", "下見", etc. are not application deadlines.
+ const positive=/^(参加申込・承認申請|申込書必着|申込必着|申込\d+\/\d+|申込締切|申込期限|申込受付終了|申請期限|先着順受付期限|受付期限|書類期限|入札書受付期限|入札書受付終了|入札受付終了|入札期間終了|入札\s+\d+時|見積提出期限|入札参加申請期限|申込受付期限)/.test(kind);
+ if(!r.explicitDeadline&&!positive)return null;
+ if(/未確認|別確認|ではない|開札|案内期間|必須下見|現場説明/.test(kind)&&!r.explicitDeadline)return null;
+ const match=kind.match(/(\d{1,2})時(\d{1,2})?分?/);
+ const time=r.dueTime||(match?String(match[1]).padStart(2,"0")+":"+String(match[2]||"0").padStart(2,"0"):"");
+ const hasTime=/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(time);
+ const at=hasTime?Date.parse(r.due+"T"+time+":00+09:00"):Date.parse(r.due+"T00:00:00+09:00")+86400000;
+ return {at,label:r.due+(hasTime?" "+time+" JST":"（当日終了後・時刻不明）"),reason:"受付・提出期限経過"};
+}
+function bidIsClosed(r,source,now=Date.now()){const deadline=bidDeadline(r,source);return !!deadline&&now>=deadline.at}
+if(typeof module!=="undefined"&&module.exports)module.exports={bidDeadline,bidIsClosed};
+
+"use strict";
+const $=id=>document.getElementById(id);
+const blank=v=>v===null||v===undefined||v==="";
+const text=v=>blank(v)?"":String(v);
+const norm=v=>text(v).normalize("NFKC").toLocaleLowerCase("ja").trim();
+const cash=v=>typeof v==="number"&&Number.isFinite(v)?new Intl.NumberFormat("ja-JP").format(v)+"円":blank(v)?"未確認":text(v);
+const date=v=>blank(v)?"未確認":text(v);
+function el(tag,cls,content){const e=document.createElement(tag);if(cls)e.className=cls;if(!blank(content))e.textContent=text(content);return e}
+function add(parent,...children){for(const c of children)if(c)parent.append(c);return parent}
+function badge(content,style=""){return blank(content)?null:el("span","badge "+style,content)}
+function key(label,value,style=""){return add(el("div","key-line"),el("span","",label),el("strong",style,value))}
+function detail(fields){const actual=fields.filter(([,v])=>!blank(v));if(!actual.length)return null;const d=el("details","details");d.append(el("summary","","詳細・条件"));const grid=el("dl","detail-grid");for(const [k,v] of actual)add(grid,el("dt","",k),el("dd","",v));d.append(grid);return d}
+function urlLink(url,label="原資料を開く"){try{const u=new URL(text(url));if(!["https:","http:"].includes(u.protocol))return null;const a=el("a","card-link",label);a.href=u.href;a.target="_blank";a.rel="noopener noreferrer";return a}catch{return null}}
+function next(value,label="次にすること"){if(blank(value))return null;return add(el("div","next"),el("b","",label),el("span","",value))}
+function price(label,v){return typeof v==="number"&&Number.isFinite(v)?key(label,cash(v),"yen"):null}
+const configs={
+ grants:{label:"助成金・補助金",title:"助成金・補助金",kicker:"資金支援の公募・制度",desc:"国・自治体の公募、随時受付、募集予定、受付未確認、情報元を区別します。対象者・支給額は公募の要約で、自社の適格性は未確認。原則、発注・契約・雇用等の実施前に各制度の要件を確認してください。",filters:[["kind","受付状況"],["region","対象地域"],["category","目的"]],sort:"due"},
+ archive:{label:"終了案件",title:"終了・期限経過",kicker:"記録保存",desc:"受付・提出期限が過ぎた案件や終了が確認された商品をここに残します。日付だけ判明している場合は日本時間の翌日0時から除外。開札日・公示予定・期限不明の案件は自動終了にしません。締切延長や残存状況は元資料を確認してください。",filters:[["kind","元の画面"],["category","分類"]],sort:"default"},
+ interesting:{label:"面白案件",title:"面白案件",kicker:"統括の注目候補",desc:"珍品・少額・大量一括・仕入れの可能性を選定。安い掲載価格は割安の保証ではありません。選定理由、確認事項、元情報を表示します。",filters:[["kind","注目理由"],["direction","取引方向"],["category","分類"]],sort:"default"},
+ prices:{label:"参考価格",title:"品目別参考価格",kicker:"仕入・販売判断の材料",desc:"過去の落札・契約額、現在・終了した販売掲載、買取提示額を分けて表示。数量・型式・状態・税・費用が異なる価格は単純比較しません。未収集は参考不足と表示します。",filters:[["group","品目"]],sort:"default"},
+ mercari:{label:"メルカリ",title:"自治体のメルカリShops",kicker:"自治体リユース品",desc:"個別商品の在庫残数を確認した商品、在庫未確認の商品、店舗案内を区別。出品の購入ボタンだけでは在庫ありと判断しません。購入資格・転売制限と価格は原資料で再確認。",filters:[["kind","情報の種類"],["pref","地域"],["category","品目"]],sort:"default"},
+ purchase:{label:"購入",title:"購入候補",kicker:"当方が買う",desc:"売払い・公売・競売など。最短の既知期限から確認します。",filters:[["category","品目"],["status","自社判断"],["eligibility","参加可否"]],sort:"due"},
+ work:{label:"受注・販売",title:"受注・販売候補",kicker:"当方が売る・受注する",desc:"申込締切と開札日は別です。発注条件・等級を原資料で確認します。",filters:[["category","分類"],["status","自社判断"],["eligibility","参加可否"]],sort:"event"},
+ hints:{label:"確認候補",title:"案件化前の確認",kicker:"原本から抽出した手掛かり",desc:"重複や終了済みの可能性があります。公式公告で確認するまで確定案件には数えません。",filters:[["region","地域"],["category","分類"],["status","確認状況"]],sort:"due"},
+ history:{label:"過去価格",title:"過去の落札・契約結果",kicker:"価格参照",desc:"落札額、契約総額、予定価格、単価を区別して表示します。品目と数量の比較に利用してください。",filters:[["direction","取引方向"],["category","品目"],["org","機関"]],sort:"history"},
+ sources:{label:"情報元",title:"情報元一覧",kicker:"収集の入口",desc:"継続入口、個別公告、結果、確認待ちを分類。原本確認と統括確認を区別します。",filters:[["pref","都道府県・広域"],["direction","取引方向"],["category","分類"],["action","収集処理区分"],["priority","確認優先順"]],sort:"source"},
+ schedule:{label:"日程",title:"公売・入札日程",kicker:"予定を確認",desc:"原本記載の日程です。個別の応募締切とは異なる場合があります。日程終了後は終了案件に移ります。",filters:[["org","主催"]],sort:"start"}
+};
+let db,ann,supp,view="home",limit=25,filters={},sort="default";const backStack=[];
+const navOrder=["home","interesting","mercari","purchase","work","grants","prices","hints","history","sources","schedule","archive"];
+function navRender(){const nav=$("nav");nav.replaceChildren();for(const k of navOrder){const b=el("button","nav-btn",k==="home"?"ホーム":configs[k].label);b.type="button";b.dataset.view=k;b.setAttribute("aria-current",view===k?"page":"false");b.addEventListener("click",()=>openView(k));nav.append(b)}}
+function tile(k,caption,style){const b=el("button","tile "+style);b.type="button";add(b,el("div","tile-top",configs[k].label),add(el("div","tile-num",rowsFor(k).length),el("small","",k==="prices"?"品目":"件")),el("div","tile-desc",caption));b.addEventListener("click",()=>openView(k));return b}
+function mini(k,item,dt,meta){const b=el("button","mini");b.type="button";add(b,el("div","mini-date",dt?dt.replace(/^2027-/,"").replaceAll("-","/"):"未確認"),add(el("div","mini-title",item.title),el("span","mini-meta",meta)));b.addEventListener("click",()=>openView(k,item.title));return b}
+function sectionHeader(title,k,buttonLabel){const b=el("button","quiet",buttonLabel);b.type="button";b.addEventListener("click",()=>openView(k));return add(el("div","home-heading"),el("h3","",title),b)}
+function home(){
+ const root=$("dashboard");root.replaceChildren();
+ add(root,add(el("div","dashboard-title"),el("p","eyebrow","自社の取引機会を管理"),el("h2","","案件を探す"),el("p","subtext","購入・受注候補、締切、過去価格を一か所で確認。"),el("span","snapshot-pill","台帳更新 "+db.snapshot),el("p","subtext","追加案件・メルカリ確認："+supp.checked+"／期限判定：日本時間")));
+ const tiles=el("div","tiles");
+ add(tiles,tile("interesting","珍品・割安の可能性","amber"),tile("mercari","在庫表示"+rowsFor("mercari").filter(r=>r.stockVerified).length+"件／未確認"+rowsFor("mercari").filter(r=>r.kind==="商品・在庫未確認").length+"件＋店舗等","teal"),tile("prices","品目ごとの売買参考","blue"),tile("purchase","仕入れ・購入","teal"),tile("work","販売・仕事の受注","teal"),tile("grants","公募・制度"+rowsFor("grants").filter(r=>r.kind!=="情報元").length+"件／情報元"+rowsFor("grants").filter(r=>r.kind==="情報元").length+"件","teal"),tile("hints","確認してから案件化","amber"),tile("history","落札・契約額の参照","blue"),tile("sources","収集元の絞り込み","blue"),tile("schedule","公売・入札日程","amber"),tile("archive","期限経過と終了の記録","blue"));root.append(tiles);
+ root.append(sectionHeader("早めに確認する期限","hints","確認候補を見る"));
+ const list=el("div","home-list");const merged=["purchase","work","hints","grants"].flatMap(k=>rowsFor(k).filter(x=>!!x.due).map(r=>({k,r}))).sort((a,b)=>a.r.due.localeCompare(b.r.due)||text(a.r.dueTime||"23:59").localeCompare(text(b.r.dueTime||"23:59")));
+ for(const {k,r} of merged.slice(0,6)) list.append(mini(k,r,r.due,[r.region||r.org,r.dueType,r.dueTime?r.dueTime+" JST":"",configs[k].label].filter(Boolean).join(" / ")));
+ root.append(list);
+ root.append(sectionHeader("情報元の確認状況","sources","情報元を見る"));
+ const n=db.sources.filter(r=>r.action==="継続監視候補").length, priority=db.sources.filter(r=>r.priority==="A｜優先入口").length;
+ root.append(el("div","note-box",`継続監視候補 ${n}件（優先入口 ${priority}件）。入口の継続性・取得方法は確認後に確定します。`));
+ root.append(el("div","note-box","日本時間で受付期限が過ぎた案件は通常一覧から外し、終了案件に保存します。日付のみの案件は翌日0時。販売済み・期限変更・在庫などは原資料を再確認してください。自動収集・リアルタイム同期はまだありません。"));
+}
+function openView(k,query="",restore=null,record=true){
+ if(!navOrder.includes(k))k="home";
+ if(record&&(k!==view||query!==($("search").value||""))){backStack.push({view,query:$("search").value,limit,filters:{...filters},sort,scroll:window.scrollY});if(backStack.length>50)backStack.shift()}
+ view=k;limit=restore?.limit??25;filters=restore?.filters??{};sort=restore?.sort??"default";$("return-bar").hidden=k==="home";$("dashboard").hidden=k!=="home";$("listing").hidden=k==="home";navRender();
+ if(k==="home"){home()}else{const c=configs[k];$("section-title").textContent=c.title;$("section-kicker").textContent=c.kicker;$("section-desc").textContent=c.desc;$("search").value=query;buildFilters();for(const [key,val] of Object.entries(filters)){const f=$("filter-"+key);if(f)f.value=val}if($("sort"))$("sort").value=sort;render()}
+ window.scrollTo({top:restore?.scroll??0,behavior:"instant"});
+}
+function goBack(){if(backStack.length){const prev=backStack.pop();openView(prev.view,prev.query,prev,false)}else openView("home","",null,false)}
+function homeNow(){backStack.length=0;openView("home","",null,false)}
+function buildFilters(){
+ const root=$("filters");root.replaceChildren();const config=configs[view];for(const [k,label] of config.filters){const item=el("div","filter-item");const sel=el("select");sel.id="filter-"+k;const lbl=el("label","",label);lbl.htmlFor=sel.id;const choices=[...new Set(rowsFor(view).map(r=>r[k]).filter(v=>!blank(v)))].sort((a,b)=>text(a).localeCompare(text(b),"ja"));
+ const any=el("option","","すべて");any.value="";sel.append(any);for(const v of choices){const o=el("option","",v);o.value=text(v);sel.append(o)}sel.addEventListener("change",()=>{filters[k]=sel.value;limit=25;render()});add(item,lbl,sel);root.append(item)}
+ if(view==="history"||view==="sources"){const item=el("div","filter-item"),sel=el("select");sel.id="sort";const lbl=el("label","","並び順");lbl.htmlFor=sel.id;const opts=view==="history"?[["default","台帳順"],["new","日付が新しい順"],["awardHigh","落札額 高い順"],["awardLow","落札額 低い順"],["contractHigh","契約総額 高い順"]]:[["default","地域別の台帳順"],["priority","優先確認順"]];for(const [v,t] of opts){const o=el("option","",t);o.value=v;sel.append(o)}sel.addEventListener("change",()=>{sort=sel.value;limit=25;render()});add(item,lbl,sel);root.append(item)}
+}
+function filtered(){
+ const q=norm($("search").value).split(/\s+/).filter(Boolean);let rows=rowsFor(view).filter(r=>{
+ if(Object.entries(filters).some(([k,v])=>v&&text(r[k])!==v))return false;
+ const s=norm(Object.values(r).map(v=>typeof v==="object"?JSON.stringify(v):v).join(" "));if(view==="prices"&&db.prices.some(x=>x.group===$("search").value))return r.group===$("search").value;return q.every(t=>s.includes(t))
+ });
+ const field=configs[view].sort,order=Object.assign({},{"A｜日程確認":0,"A｜優先入口":1,"B｜優先検証":2,"B｜他地域入口":3,"C｜履歴":4,"C｜未検証":5,"再開日以降":6,"D｜参考":7});
+ if(["due","start","event"].includes(field))rows.sort((a,b)=>(text(a[field])||"9999").localeCompare(text(b[field])||"9999"));
+ if(sort==="new")rows.sort((a,b)=>(text(b.date)||text(b.month)).localeCompare(text(a.date)||text(a.month)));
+ if(["awardHigh","awardLow","contractHigh"].includes(sort)){const k=sort.startsWith("award")?"award":"contract",d=sort==="awardLow"?1:-1;rows.sort((a,b)=>{const na=typeof a[k]==="number",nb=typeof b[k]==="number";if(!na&&!nb)return 0;if(!na)return 1;if(!nb)return -1;return (a[k]-b[k])*d})}
+ if(sort==="priority")rows.sort((a,b)=>(order[a.priority]??99)-(order[b.priority]??99));
+ return rows
+}
+function common(r,badges,subtitle){const c=el("article","card");const meta=el("div","badge-row");add(meta,...badges);if(meta.childNodes.length)c.append(meta);add(c,el("h3","",r.title),blank(subtitle)?null:el("p","org",subtitle));return c}
+function finish(c,r,label="原資料を開く"){if(["purchase","work","hints"].includes(view)){const g=groupFor(r);if(g){const b=el("button","quiet price-button","参考価格を見る");b.type="button";b.addEventListener("click",()=>openView("prices",g));c.append(b)}}if(r.pdf){const pdf=urlLink(r.pdf,"公告・物件調書PDF");if(pdf)c.append(pdf)}const link=urlLink(r.url,label);if(link)c.append(link);else if(!blank(r.url))c.append(el("p","card-text",r.url));if(r.id)c.append(el("p","ref",r.id));return c}
+function cardPurchase(r){const c=common(r,[badge(r.category),badge(r.status),badge(r.eligibility,"amber")],r.org);add(c,key("次の既知締切",date(r.due)+(r.dueTime?" "+r.dueTime+" JST":""),r.due?"attn":""),r.dueType?el("p","card-text",r.dueType):null,key(r.priceKind||"最低価格",cash(r.minPrice)),r.conditions?el("p","card-text",r.conditions):null,next(r.next),detail([["入札・開札",r.event],["取得日",r.retrieved],["想定再販額",blank(r.revenue)?"":cash(r.revenue)],["想定総費用",blank(r.expense)?"":cash(r.expense)],["粗利見込",blank(r.margin)?"":cash(r.margin)]]));return finish(c,r,"公告を開く")}
+function cardWork(r){const c=common(r,[badge(r.category),badge(r.status),badge(r.eligibility,"amber")],r.org);add(c,key("申込期限",date(r.due)+(r.dueTime?" "+r.dueTime+" JST":""),r.due?"attn":""),key("開札日",date(r.event)),key("等級",date(r.grade)),r.period?el("p","card-text","契約期間："+r.period):null,next(r.next),detail([["注意",r.conditions],["想定受注額",blank(r.revenue)?"":cash(r.revenue)],["想定総費用",blank(r.expense)?"":cash(r.expense)],["粗利見込",blank(r.margin)?"":cash(r.margin)]]));return finish(c,r,"公告を開く")}
+function cardHint(r){const c=common(r,[badge(r.category),badge(r.status,r.status.includes("公式確認済")?"teal":"amber")],r.region+" / "+r.direction);add(c,key("原本記載の次の日付",date(r.due)+(r.dueTime?" "+r.dueTime+" JST":""),r.due?"attn":""),el("p","card-text",r.dueType),next(r.next,"案件化する前の確認"),detail([["原本の備考",r.note],["確認証拠",r.evidence]]));return finish(c,r)}
+function cardHistory(r){const c=common(r,[badge(r.direction),badge(r.category),badge(r.result)],r.org);add(c,key("落札・契約日",date(r.date||r.month)),price("落札額",r.award),price("契約総額",r.contract),price(r.baseType||"基準額",r.base));if(![r.award,r.contract,r.base].some(x=>typeof x==="number"))c.append(key("総額","未記載／単価等は詳細"));
+ if(r.qty)c.append(el("p","card-text","数量："+r.qty));if(r.note)c.append(el("p","card-text",r.note));add(c,detail([["結果対象月",r.month],["原資料ページ",r.page],["資料番号",r.number],["取得日",r.retrieved]]));return finish(c,r)}
+function cardSource(r){const c=common(r,[badge(r.category),badge(r.action,r.action.includes("継続")?"teal":""),badge(r.priority,r.priority.startsWith("A")?"amber":"")],[r.region,r.direction,r.org].filter(Boolean).join(" / "));add(c,key("原本の確認",r.check),key("統括確認",r.verification),r.note?el("p","card-text",r.note):null,next(r.next),detail([["必要な資格・条件",r.conditions],["PC確認依頼",r.pc],["PC確認結果",r.pcResult],["原本確認日",r.checked],["ページ分類（仮）",r.kind],["種類（原文）",r.type]]));return finish(c,r,"情報元を開く")}
+function cardSchedule(r){const c=common(r,[badge("日程")],r.org);add(c,key("開始",date(r.start),"attn"),key("終了",date(r.end)),el("p","card-text",r.event));return finish(c,r)}
+const archiveSources=["purchase","work","hints","schedule","mercari","grants"];
+function rowsFor(k,now=Date.now()){
+ if(k==="archive")return archiveSources.flatMap(source=>db[source].filter(r=>bidIsClosed(r,source,now)).map(r=>({...r,source,kind:configs[source].label,closedInfo:bidDeadline(r,source)}))).sort((a,b)=>b.closedInfo.at-a.closedInfo.at);
+ return (db[k]||[]).filter(r=>!bidIsClosed(r,k,now));
+}
+let lastArchiveKeys="";
+function refreshExpiry(){
+ if(!db||!db.mercari)return;
+ const now=rowsFor("archive").map(r=>r.source+":"+r.id).join("|");
+ if(now===lastArchiveKeys)return;lastArchiveKeys=now;
+ if(view==="home")home();else{buildFilters();for(const [key,val] of Object.entries(filters)){const f=$("filter-"+key);if(f)f.value=val}if($("sort"))$("sort").value=sort;render()}
+}
+function groupFor(r){
+ const t=r.title||"",c=r.category||"";
+ if(/DG64V|スクラム/.test(t))return "軽バン（マツダ DG64V）";
+ if(/S321V|ハイゼット/.test(t))return "軽バン（ダイハツ S321V）";
+ if(/自転車|二輪/.test(c+" "+t))return "自転車・二輪";
+ if(/金属くず|鉄屑|スクラップ/.test(c+" "+t))return "金属くず";
+ if(/土地|不動産|財産|物件/.test(c+" "+t))return "不動産";
+ if(/車|重機|輸送機器/.test(c))return "その他車両・重機";
+ if(/モニター/.test(t))return "液晶モニター";
+ if(/アンプ/.test(t))return "アンプ";
+ if(/トナー|カートリッジ/.test(t))return "トナー・カートリッジ";
+ if(/封筒/.test(t))return "印刷・封筒";
+ if(/蛍光ペン|ラミネートフィルム/.test(t))return "事務用品";
+ if(/電気通信/.test(t))return "電気通信";
+ if(/地域防災リーダー/.test(t))return "衣料・備品";
+ if(/防草シート/.test(t))return "防草シート・資材";
+ if(/清掃/.test(t))return "清掃業務";
+ if(/警備/.test(t))return "警備業務";
+ if(c==="家具")return "家具";
+ if(c==="楽器")return "楽器";
+ if(c==="珍品・収集品")return "珍品・収集品";
+ if(c==="生活家電"||c==="業務用品")return c;
+ if(["書籍","玩具","映像ソフト","音響機器","事務機器"].includes(c))return c;
+ return "その他品目";
+}
+function cardInteresting(r){
+ const c=common(r,[badge(r.kind,"amber"),badge(r.source==="hints"?"要公式確認":r.source==="mercari"?"出品情報":r.id.startsWith("東海財務局:")?"先着順・残存未確認":r.id.startsWith("公式公告:")?"公式公告確認":"台帳候補")],r.region||r.org);
+ add(c,next(r.reason,"注目理由"),r.price!=null?key("掲載価格",cash(r.price),"yen"):r.minPrice?key(r.priceKind||"最低価格",cash(r.minPrice),"yen"):null,r.due?key("原本記載の日付",r.due+(r.dueTime?" "+r.dueTime+" JST":""),"attn"):null,next(r.caution,"割安・採算判断の確認点"));
+ if(r.note)c.append(el("p","card-text",r.note));const g=groupFor(r);const b=el("button","quiet price-button","参考価格を見る");b.addEventListener("click",()=>openView("prices",g));c.append(b);
+ return finish(c,r,r.source==="mercari"?"商品ページを開く":"元情報を開く");
+}
+function cardMercari(r){
+ if(r.kind.startsWith("販売掲載")||r.kind==="商品・在庫未確認"){const c=common(r,[badge(r.kind,r.stockVerified?"teal":"amber"),badge(r.category)],r.org+" / "+r.region);add(c,key("掲載価格",cash(r.price),"yen"),el("p","card-text",(r.delivery||"現地引取のみ")+"。"+r.note),el("p","ref",(r.stockVerified?"在庫残数を":"商品ページを（在庫未確認）")+" "+r.checked+" に確認。在庫は再確認。"));const b=el("button","quiet price-button","参考価格を見る");b.addEventListener("click",()=>openView("prices",groupFor(r)));c.append(b);return finish(c,r,"商品ページを開く")}
+ const c=common(r,[badge(r.kind),badge(r.check)],r.region);add(c,el("p","card-text",r.note||"商品の販売状況は店舗ページで確認してください。"));return finish(c,r,r.kind==="店舗入口"?"店舗を開く":"案内を開く");
+}
+function refEntry(title,type,amount,note,url){const box=el("div","price-example");add(box,badge(type,"teal"),el("h4","",title),el("strong","ref-price",amount),el("p","card-text",note),urlLink(url,"価格の根拠"));return box}
+function cardPrices(r){
+ const c=common(r,[badge(r.historyCount+"件の関連履歴"),badge(r.market.length+"件の市場価格資料"),badge(r.products.length+"件の自治体出品")],"");
+ c.append(el("p","card-text","比較対象の価格資料です。同一規格・数量・状態の相場や利益を保証しません。"));
+ if(r.group==="自転車・二輪"){const h=r.history.filter(x=>/北港/.test(x.title)&&/約750台/.test(x.qty)&&typeof x.award==="number"&&text(x.date).startsWith("2026-")).slice(0,3);if(h.length){const vals=h.map(x=>x.award);c.append(next("2026年の北港・自転車約750台の直近"+h.length+"例：落札総額 "+cash(Math.min(...vals))+"〜"+cash(Math.max(...vals))+"。二輪台数・状態は異なります。","近似ロット比較（成約額）"))}}
+ c.append(el("h4","price-caption","販売・買取情報"));
+ for(const [group,type,title,amount,note,url] of r.market)c.append(refEntry(title,type,amount,note+"／確認日 "+ann.checked,url));
+ for(const x of r.official)c.append(refEntry(x.title,(bidIsClosed(x,"purchase")?"期限経過・":"")+(x.priceKind||"台帳掲載・最低価格"),cash(x.minPrice),x.org+"／募集・価格は原資料で要再確認",x.url));
+ for(const x of r.products)c.append(refEntry(x.title,bidIsClosed(x,"mercari")?"自治体の終了商品":"自治体の販売掲載",cash(x.price),x.org+"／"+(x.delivery||"現地引取限定")+"／"+x.note,x.url));
+ if(!r.market.length&&!r.official.length&&!r.products.length)c.append(el("p","subtext","参考不足：現在の比較可能な販売・買取価格は未収集です。"));
+ c.append(el("h4","price-caption","過去の落札・契約結果"));if(r.group.startsWith("軽バン（"))c.append(el("p","subtext","関連する軽バンの実績。型式未記載の例を含みます。"));
+ for(const h of r.history.slice(0,3))c.append(refEntry(h.title,"過去結果",typeof h.award==="number"?"落札 "+cash(h.award):typeof h.contract==="number"?"契約 "+cash(h.contract):"総額未記載",[h.org,h.date||h.month,h.qty,h.note].filter(Boolean).join(" ／ "),h.url));
+ if(!r.historyCount)c.append(el("p","subtext","参考不足：該当する過去結果が未収集です。"));
+ else if(r.historyCount>3){const box=el("details","details");box.append(el("summary","","関連する全履歴（残り "+(r.historyCount-3)+"件）"));for(const h of r.history.slice(3))box.append(refEntry(h.title,"過去結果",typeof h.award==="number"?"落札 "+cash(h.award):typeof h.contract==="number"?"契約 "+cash(h.contract):"総額未記載",[h.org,h.date||h.month,h.qty,h.note].filter(Boolean).join(" ／ "),h.url));c.append(box)}
+ return c;
+}
+function cardArchive(r){const c=common(r,[badge(r.kind),badge(r.closedInfo.reason,"red")],r.org||r.region||"");add(c,key("期限・状態",r.closedInfo.label),r.price?key("掲載時価格",cash(r.price),"yen"):r.minPrice?key(r.priceKind||"掲載時価格",cash(r.minPrice),"yen"):null,r.amount?key("助成・補助額",r.amount):null,r.note?el("p","card-text",r.note):null,r.conditions?el("p","card-text",r.conditions):null,next(r.next,"元の確認事項"));return finish(c,r,"元情報を開く")}
+function cardGrant(r){
+ const c=common(r,[badge(r.kind,r.kind==="受付中"?"teal":r.kind==="情報元"?"":"amber"),badge(r.category)],r.org+" / "+r.region);
+ if(r.kind==="情報元"){add(c,el("p","card-text",r.conditions));return finish(c,r,"公式情報元を開く")}
+ add(c,key("申請期限",date(r.due)+(r.dueTime?" "+r.dueTime+" JST":""),r.due?"attn":""),key("助成・補助額",r.amount||"要確認","yen"),key("補助率",r.rate||"要確認"),r.target?next(r.target,"主な対象者（自社の適格性は未判定）"):null,r.conditions?el("p","card-text",r.conditions):null,next(r.next||"要領を確認し、自社の要件と照合"),el("p","ref","公式情報確認："+supp.checked));return finish(c,r,"公募・制度の公式ページ");
+}
+const cards={grants:cardGrant,archive:cardArchive,interesting:cardInteresting,prices:cardPrices,mercari:cardMercari,purchase:cardPurchase,work:cardWork,hints:cardHint,history:cardHistory,sources:cardSource,schedule:cardSchedule};
+function render(){
+ const rows=filtered(),root=$("cards");root.replaceChildren();$("result-count").replaceChildren(el("strong","",rows.length+"件"),document.createTextNode(" ／ 全 "+rowsFor(view).length+"件"));
+ if(!rows.length)root.append(el("div","empty","条件に合う情報がありません。検索語や絞り込み条件を変更してください。"));
+ for(const r of rows.slice(0,limit))root.append(cards[view](r));
+ $("more").hidden=limit>=rows.length;$("more").textContent=`さらに表示（残り ${Math.max(0,rows.length-limit)}件）`;
+}
+
+let wired=false;
+function show(got){
+ db=got.data;ann={checked:db.meta?.market_checked||""};supp={checked:db.meta?.supplement_checked||""};
+ for(const k of Object.keys(configs))if(k!=="archive"&&!Array.isArray(db[k]))db[k]=[];
+ $("loading").hidden=true;
+ $("snapshot").textContent="データ更新："+text(db.snapshot)+"（ページへの取り込み "+new Date(got.at).toLocaleString("ja-JP",{dateStyle:"short",timeStyle:"short"})+"）";
+ const own=TAMARIBA.isOwner();$("sheet-link").hidden=!own||!/^https:\/\/docs\.google\.com\//.test(db.sheet||"");if(!$("sheet-link").hidden)$("sheet-link").href=db.sheet;
+ backStack.length=0;
+ if(!wired){wired=true;
+  $("search").addEventListener("input",()=>{limit=25;render()});$("clear").addEventListener("click",()=>{$("search").value="";limit=25;render();$("search").focus()});$("reset").addEventListener("click",()=>{filters={};sort="default";$("search").value="";limit=25;buildFilters();render()});$("more").addEventListener("click",()=>{limit+=25;render()});$("back").addEventListener("click",goBack);$("go-home").addEventListener("click",homeNow);
+  setInterval(refreshExpiry,15000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshExpiry()});window.addEventListener("focus",refreshExpiry)}
+ openView("home","",null,false);lastArchiveKeys=rowsFor("archive").map(r=>r.source+":"+r.id).join("|");
+}
+async function call(name,args){const r=await TAMARIBA.sb.rpc(name,args);if(r.error)throw r.error;return r.data}
+function wait(message){$("loading").hidden=false;$("loading").textContent=message}
+async function load(session){
+ try{const got=await call("bid_get");if(got)show(got);else wait(TAMARIBA.isOwner()?"まだデータが入っていません。上の「橘さん用」からファイルを入れてください。":"まだデータが入っていません。")}
+ catch(e){wait(e.code==="42501"?"このアカウント（"+(session.user.email||"")+"）では、まだ見られません。橘さんに「入札情報を見せて」と伝えてください。":e.code==="PGRST202"?"準備中です。":"読み込めませんでした。電波の良いところで開き直してください。");if(e.code!=="42501")console.error(e)}
+}
+async function people(){
+ const root=$("people");
+ try{const list=await call("bid_people");root.replaceChildren();if(!list.length)root.append(el("p","subtext","まだ誰もログインしていません。"));
+  for(const p of list){const who=add(el("div"),el("b","",p.name||p.email),el("small","",p.email));const b=el("button","quiet");b.type="button";let on=p.allowed;
+   const draw=()=>{b.textContent=on?"見せている":"見せる";b.setAttribute("aria-pressed",on)};draw();
+   b.addEventListener("click",async()=>{b.disabled=true;try{on=await call("bid_allow",{target:p.uid,allow:!on});$("say").textContent=(p.name||p.email)+"さんに"+(on?"見せるようにしました":"見せないようにしました")}catch{$("say").textContent="変えられませんでした。もう一度押してください"}draw();b.disabled=false});
+   root.append(add(el("div","person"),who,b))}
+ }catch{root.replaceChildren(el("p","subtext","一覧を読み込めませんでした。"))}
+}
+function ownerTools(){
+ $("owner").hidden=false;$("owner").addEventListener("toggle",()=>{if($("owner").open)people()});let ready=null;
+ $("file").addEventListener("change",async()=>{ready=null;$("put").hidden=true;const f=$("file").files[0];if(!f)return;
+  try{const d=JSON.parse(await f.text());const names=Object.keys(configs).filter(k=>k!=="archive");const missing=names.filter(k=>!Array.isArray(d[k]));
+   if(missing.length){$("say").textContent="このファイルは使えません。足りない種類："+missing.map(k=>configs[k].label).join("、");return}
+   ready=d;$("say").textContent=text(d.snapshot)+" 時点／"+names.map(k=>configs[k].label+" "+d[k].length).join("、");$("put").hidden=false}
+  catch{$("say").textContent="JSONファイルとして読めませんでした。"}});
+ $("put").addEventListener("click",async()=>{if(!ready)return;$("put").disabled=true;$("say").textContent="送っています…";
+  try{await call("bid_put",{d:ready});$("say").textContent="入れ替えました";$("put").hidden=true;$("file").value="";ready=null;show(await call("bid_get"))}
+  catch{$("say").textContent="送れませんでした。中身は前のままです。もう一度押してください"}$("put").disabled=false});
+}
+TAMARIBA.ready.then(s=>{if(!s)return;if(TAMARIBA.isOwner())ownerTools();load(s)});</script>
+</body></html>

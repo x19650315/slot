@@ -250,6 +250,8 @@
   var ua = navigator.userAgent, line = /\bLine\//.test(ua), inApp = line || /FBAN|FBAV|Instagram|; wv\)/.test(ua);
   function gate() {
     if (here() === HUB) return;
+    var meta = document.querySelector('meta[name="tb-gate"]');   // a page may bring its own words
+    var say = (meta && meta.content) || "ポイントは全ゲーム共通の財布に入ります。初めての人は100,000Pから始まります。";
     var st = document.createElement("style");
     st.textContent = "#tbGate{position:fixed;inset:0;z-index:2147483000;overflow:auto;display:grid;place-items:center;padding:24px;background:#d8d5cc;color:#23211e;font:500 16px/1.7 'Zen Kaku Gothic New','Hiragino Sans','Yu Gothic',sans-serif}" +
       "#tbGate div{max-width:340px;text-align:center}#tbGate p{margin:0 0 16px}#tbGate h2{margin:0 0 10px;font-size:21px;line-height:1.4;color:inherit}" +
@@ -273,7 +275,7 @@
                 : "<p>画面のメニューから「ブラウザで開く」を選んでください。</p>") + back + "</div>";
         return;
       }
-      g.innerHTML = '<div><h2>Googleでログインしてください</h2><p>ポイントは全ゲーム共通の財布に入ります。初めての人は100,000Pから始まります。</p>' +
+      g.innerHTML = '<div><h2>Googleでログインしてください</h2><p>' + esc(say) + '</p>' +
         '<button type="button" class="go">' + GLOGO + 'Googleでログイン</button><p class="err" role="alert"></p>' + back + "</div>";
       g.querySelector(".go").addEventListener("click", function () {
         var b = this; b.disabled = true;
