@@ -2,7 +2,7 @@
 // Load after tools/supabase.js. Provides:
 //   window.TAMARIBA = { sb, ready, isOwner(), wallet: { attach, sync }, grant, watchWallets }
 //   window.claude   = the account interface the slot already uses (db + user), backed by Supabase
-// Not signed in -> nothing changes: every game keeps its points on this device, as before.
+// Not signed in -> the point games are covered by a sign-in screen (see gate()); this file is not loaded by the go board.
 (function () {
   "use strict";
   var SB_URL = "https://euraiowxipjwpcvjhacm.supabase.co";
@@ -239,6 +239,50 @@
     else { a.className = "hub top"; document.body.appendChild(a); }   // the slot: top-left corner, so SPIN stays where it was
   }
   var GLOGO = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.2l7.9 6.2C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.2 5.6c4.2-3.9 7.1-9.6 7.1-17z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C.9 16.5 0 20.1 0 24s.9 7.5 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.2-5.6c-2 1.4-4.7 2.3-8.7 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>';
+  function signIn() {
+    return sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: here() } })
+      .then(function (r) { if (r && r.error) throw r.error; });
+  }
+
+  // ---------- the point games need a sign-in ----------
+  // Every page that loads this file is covered until a signed-in player is known; the list page (HUB) stays open.
+  // Google refuses to sign in inside the browsers of LINE and similar apps, so those get a way out first.
+  var ua = navigator.userAgent, line = /\bLine\//.test(ua), inApp = line || /FBAN|FBAV|Instagram|; wv\)/.test(ua);
+  function gate() {
+    if (here() === HUB) return;
+    var st = document.createElement("style");
+    st.textContent = "#tbGate{position:fixed;inset:0;z-index:2147483000;overflow:auto;display:grid;place-items:center;padding:24px;background:#d8d5cc;color:#23211e;font:500 16px/1.7 'Zen Kaku Gothic New','Hiragino Sans','Yu Gothic',sans-serif}" +
+      "#tbGate div{max-width:340px;text-align:center}#tbGate p{margin:0 0 16px}#tbGate h2{margin:0 0 10px;font-size:21px;line-height:1.4;color:inherit}" +
+      "#tbGate .go{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:8px 24px;border-radius:999px;border:1px solid #b3aea2;background:#fff;color:#1f1f1f;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}" +
+      "#tbGate .go svg{width:20px;height:20px}#tbGate a.back{display:inline-block;margin-top:14px;padding:10px;color:inherit}#tbGate .err{color:#a92a22}";
+    document.head.appendChild(st);
+    var g = document.createElement("section"); g.id = "tbGate"; g.setAttribute("aria-live", "polite");
+    var back = HUB ? '<br><a class="back" href="' + HUB + '">← ゲーム一覧</a>' : "";
+    g.innerHTML = "<div><p>確認しています…</p></div>";
+    document.body.appendChild(g);
+    function others(on) { Array.prototype.forEach.call(document.body.children, function (c) { if (c !== g) c.inert = on; }); }
+    function keys(e) { if (!g.contains(e.target)) { e.stopImmediatePropagation(); e.preventDefault(); } }
+    others(true); document.addEventListener("DOMContentLoaded", function () { if (g.isConnected) others(true); });
+    window.addEventListener("keydown", keys, true);
+    ready.then(function (s) {
+      if (s) { g.remove(); others(false); window.removeEventListener("keydown", keys, true); return; }
+      if (!sb) { g.innerHTML = "<div><h2>ログインの準備ができませんでした</h2><p>電波の良いところで、もう一度開いてください。</p>" + back + "</div>"; return; }
+      if (inApp) {
+        g.innerHTML = "<div><h2>SafariかChromeで開いてください</h2><p>" + (line ? "LINEの中" : "アプリの中の画面") + "では、Googleにログインできないことがあります。</p>" +
+          (line ? '<p><a class="go" href="' + here() + '?openExternalBrowser=1">ブラウザで開く</a></p><p>開かないときは、画面のメニューから「ブラウザで開く」を選んでください。</p>'
+                : "<p>画面のメニューから「ブラウザで開く」を選んでください。</p>") + back + "</div>";
+        return;
+      }
+      g.innerHTML = '<div><h2>Googleでログインしてください</h2><p>ポイントは全ゲーム共通の財布に入ります。初めての人は100,000Pから始まります。</p>' +
+        '<button type="button" class="go">' + GLOGO + 'Googleでログイン</button><p class="err" role="alert"></p>' + back + "</div>";
+      g.querySelector(".go").addEventListener("click", function () {
+        var b = this; b.disabled = true;
+        signIn().catch(function () { b.disabled = false; g.querySelector(".err").textContent = "ログインを始められませんでした。もう一度押してください"; });
+      });
+    });
+  }
+  gate();
+
   function bar() {
     if (document.getElementById("pAuth")) return;
     var host = document.getElementById("authBar"), anchor = document.getElementById("pSync");
@@ -270,11 +314,10 @@
         if (W.on) status("ポイントは全ゲーム共通の財布に保存しています", "ok"); else if (W.cfg) status("財布を読み込み中…");
       } else {
         el.innerHTML = '<button type="button" class="g" id="pLogin">' + GLOGO + 'Googleでログイン</button>' +
-          '<span class="note">ログインすると、ポイントが全ゲーム共通の財布に保存されます（ログインしなくても遊べます）</span>';
+          '<span class="note">' + (inApp ? "ログインできないときは、SafariかChromeで開き直してください" : "ポイントで遊ぶゲームには、ログインが必要です") + "</span>";
         document.getElementById("pLogin").addEventListener("click", function () {
           this.disabled = true;
-          sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: here() } })
-            .then(function (r) { if (r && r.error) throw r.error; })
+          signIn()
             .catch(function () {
               var b = document.getElementById("pLogin"); if (b) b.disabled = false;
               var n = el.querySelector(".note"); if (n) n.textContent = "ログインを始められませんでした。もう一度押してください";
