@@ -45,10 +45,10 @@ footer{margin-top:28px;font-size:13px}footer a{color:var(--sub)}
   <div id="authBar"></div>
 </div>
 
-<section id="own" hidden>
-<h2>自分用</h2>
+<section id="own">
+<h2>役所の売り買い</h2>
 <div>
-  <a class="row" href="https://bid-desk-tt-20261231.tttt210197.chatgpt.site"><div>入札情報<small>あなたのアカウントのときだけ表示</small></div><em>開く</em></a>
+  <a class="row" href="https://bid-desk-tt-20261231.tttt210197.chatgpt.site"><div>入札情報<small>入札・公売・競売の案件を見る</small></div><em>開く</em></a>
 </div>
 </section>
 
@@ -90,7 +90,6 @@ footer{margin-top:28px;font-size:13px}footer a{color:var(--sub)}
 (function () {
   var pts = -1;
   if (!window.TAMARIBA) return;
-  TAMARIBA.ready.then(function () { document.getElementById("own").hidden = !TAMARIBA.isOwner(); });
   TAMARIBA.wallet.attach({ game: "lobby", get: function () { return pts; }, set: function (v) {
     pts = v;
     document.getElementById("ptsN").textContent = v.toLocaleString("ja-JP") + "P";
